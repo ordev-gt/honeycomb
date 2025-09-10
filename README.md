@@ -20,6 +20,15 @@ These instructions will get you a copy of the project up and running on your loc
 *   Java 17 or higher (for `fibi`)
 *   Python 3.10+ (for `ai-core`)
 *   Docker 
+## 📡 Architecture & Communication
+
+Honeycomb modules are designed to be loosely coupled and communicate over well-defined APIs.
+
+*   **`fibi`** exposes two primary interfaces:
+    *   **REST API (`/api/**`)**: Used for standard CRUD operations, best for web clients or general-purpose queries.
+    *   **gRPC Service**: Used for high-performance, low-latency communication with the `ai-core` module, especially for internal service-to-service data streaming and heavy analysis tasks.
+
+*   **`ai-core`** will consume these APIs to retrieve data, perform analysis, and provide feedback and predictions.
 
 ## 🤝 Contributing
 
